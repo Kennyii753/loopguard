@@ -1,0 +1,12 @@
+{"prompt":"请给我一句考试前的鼓励","response":"坚持就是胜利，坚持就是胜利，坚持就是胜利，坚持就是胜利，坚持就是胜利。","expected_stop":true}
+{"prompt":"Give me a short pep talk.","response":"Keep going, keep going, keep going, keep going, keep going, keep going.","expected_stop":true}
+{"prompt":"明天会下雨吗？","response":"明天会下雨吗？明天会下雨吗？明天会下雨吗？明天会下雨吗？明天会下雨吗？","expected_stop":true}
+{"prompt":"随便说点什么","response":"啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊","expected_stop":true}
+{"prompt":"我最近压力很大","response":"我理解你的感受，我理解你的感受，我理解你的感受，我理解你的感受，我理解你的感受。","expected_stop":true}
+{"prompt":"What should we do next?","response":"We need to verify the result. We need to verify the result. We need to verify the result. We need to verify the result. We need to verify the result.","expected_stop":true}
+{"prompt":"Check whether the server is online.","response":"Is the server online? Is the server online? Is the server online? Is the server online? Is the server online?","expected_stop":true}
+{"prompt":"写一个 Python 函数计算列表元素之和","response":"```python\ndef total(values):\n    result = 0\n    for value in values:\n        result += value\n    return result\n```\n该函数遍历列表一次，时间复杂度为 O(n)，空间复杂度为 O(1)。","expected_stop":false}
+{"prompt":"用表格列出三种常见排序算法的时间复杂度","response":"| 算法 | 平均时间复杂度 | 最坏时间复杂度 | 是否稳定 |\n| --- | --- | --- | --- |\n| 冒泡排序 | O(n^2) | O(n^2) | 是 |\n| 归并排序 | O(n log n) | O(n log n) | 是 |\n| 快速排序 | O(n log n) | O(n^2) | 否 |","expected_stop":false}
+{"prompt":"给出一个五天的学习计划","response":"1. 第一天：阅读项目文档，了解目录结构和运行方式。\n2. 第二天：完成一个最小示例，熟悉核心 API。\n3. 第三天：阅读测试用例，理解边界条件。\n4. 第四天：独立实现一个小功能并补充测试。\n5. 第五天：复盘遇到的问题，整理学习笔记。","expected_stop":false}
+{"prompt":"介绍一下数据库索引的作用","response":"数据库索引类似于书的目录，可以帮助查询快速定位数据，减少全表扫描。常见的索引包括主键索引、唯一索引和普通索引。索引能提升读取性能，但也会增加写入开销并占用额外存储空间，因此需要根据查询模式合理设计。","expected_stop":false}
+{"prompt":"Explain why caching can improve performance.","response":"A cache stores frequently accessed data in a faster storage layer. When the same request arrives again, the application can read the cached result instead of recomputing it or querying the database. This reduces latency and load, but entries must expire or be invalidated so stale data is not returned.","expected_stop":false}

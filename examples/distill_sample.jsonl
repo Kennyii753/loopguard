@@ -1,0 +1,6 @@
+{"id": "sample-001", "prompt": "给我讲个关于消防安全的冷笑话", "response": "好的，消防安全很重要，比如灭火需要灭火器，灭火器用于灭火，谜语就是灭火器，灭火、灭火器、谜语、灭火、灭火器、谜语、灭火、灭火器、谜语、灭火、灭火器、谜语。"}
+{"id": "sample-002", "prompt": "解释什么是知识蒸馏", "response": "知识蒸馏是一种模型压缩技术。它通过让参数量较小的学生模型模仿参数量较大的教师模型的输出分布（soft targets）或中间特征，从而在显著降低推理延迟与显存占用的同时，尽量保留教师模型的泛化能力。常见做法包括响应蒸馏、特征蒸馏与关系蒸馏。"}
+{"id": "sample-003", "prompt": "如何提高团队开发效率？", "response": "第一，要提高团队开发效率，就需要制定清晰的目标来提高效率。第二，要提高团队开发效率，就需要制定清晰的计划来提高效率。第三，要提高团队开发效率，就需要制定清晰的流程来提高效率。第四，要提高团队开发效率，就需要制定清晰的规范来提高效率。第五，要提高团队开发效率，就需要制定清晰的标准来提高效率。"}
+{"id": "sample-004", "prompt": "写一个 Python 快速排序函数", "response": "```python\ndef quicksort(arr):\n    if len(arr) <= 1:\n        return arr\n    pivot = arr[len(arr) // 2]\n    left = [x for x in arr if x < pivot]\n    middle = [x for x in arr if x == pivot]\n    right = [x for x in arr if x > pivot]\n    return quicksort(left) + middle + quicksort(right)\n```\n这段实现的时间复杂度平均为 O(n log n)，空间复杂度为 O(n)。"}
+{"id": "sample-005", "prompt": "为什么天空是蓝色的？", "response": "你问为什么天空是蓝色的？关于为什么天空是蓝色的这个问题，我们需要先思考为什么天空是蓝色的。其实为什么天空是蓝色的，取决于为什么天空是蓝色的原因。要回答为什么天空是蓝色的，我们可以从为什么天空是蓝色的角度来分析为什么天空是蓝色的。"}
+{"id": "sample-006", "prompt": "列出三个常见的 HTTP 状态码", "response": "| 状态码 | 含义 | 常见场景 |\n| --- | --- | --- |\n| 200 | OK | 请求成功并返回响应体 |\n| 404 | Not Found | 请求的资源不存在 |\n| 500 | Internal Server Error | 服务端处理请求时发生未捕获异常 |"}

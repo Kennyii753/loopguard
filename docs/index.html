@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f6f6f2">
+<title>Loopguard · 复读检测台</title>
+<link rel="stylesheet" href="./style.css">
+<script defer src="./detector.js"></script>
+<script defer src="./app.js"></script>
+</head>
+<body>
+<svg hidden xmlns="http://www.w3.org/2000/svg">
+  <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2"/></symbol>
+  <symbol id="book" viewBox="0 0 24 24"><path d="M5 20h15V4H6a3 3 0 0 0-3 3v11a2 2 0 0 1 2-2h15M8 8h7M8 11h4"/></symbol>
+  <symbol id="trash" viewBox="0 0 24 24"><path d="M3 6h18M6 6l1 15h10l1-15M9 6V3h6v3M10 10v7m4-7v7"/></symbol>
+  <symbol id="cut" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8 8l13 12M8 16L21 4"/></symbol>
+</svg>
+<header><nav>
+  <div class="brand"><svg width="42" height="34" viewBox="0 0 48 38" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5"><ellipse cx="17" cy="19" rx="10.4" ry="16" transform="rotate(34 17 19)"/><ellipse cx="31" cy="19" rx="10.4" ry="16" transform="rotate(34 31 19)"/></g></svg>Loopguard</div>
+  <span class="version">v0.1.0</span>
+  <span class="local"><i></i> 本地检测</span>
+  <button id="help"><svg class="icon"><use href="#book"/></svg>接入指南</button>
+</nav></header>
+<main>
+  <div class="intro">
+    <div><h1>复读检测台</h1><p>粘贴模型输出，看看它从哪个字开始打转。</p></div>
+    <div id="samples" aria-label="内置样本"><span>试试样本</span>
+      <button data-case="0">灭火器谜语</button><button data-case="1">句式循环</button><button data-case="2">问题回声</button><button data-case="3">正常回答</button>
+    </div>
+  </div>
+  <div class="grid">
+    <section class="editor card">
+      <div class="row"><h2><svg class="icon"><path d="M3 5h18M3 10h13M3 15h18M3 20h9"/></svg>模型输出</h2>
+      <button class="plain" id="clear"><svg class="icon"><use href="#trash"/></svg>清空</button></div>
+      <div class="prompt"><label for="prompt">提问</label><input id="prompt" placeholder="可选，用于检测反复复述问题" maxlength="1000"></div>
+      <textarea id="output" aria-label="待检测的模型输出" placeholder="在这里粘贴或输入模型的回答…" maxlength="50000" spellcheck="false"></textarea>
+      <div class="small row"><span id="counter"></span><span>输入时自动分析</span></div>
+      <div class="controls"><label for="preset">检测模式</label>
+        <select id="preset"><option value="60">严格</option><option value="70" selected>均衡</option><option value="90">代码友好</option><option value="0" disabled>自定义</option></select>
+        <label for="threshold">阈值</label><input id="threshold" type="range" min="1" max="100" value="70"><b id="limit"></b>
+      </div>
+      <button id="play"><span id="playIcon">▶</span><span id="playText">模拟流式输出</span></button>
+    </section>
+    <section class="monitor card">
+      <div class="row"><h2>复读指数</h2><span id="state" role="status"></span></div>
+      <div class="scoreRow"><div><strong id="score"></strong><span> / 100</span></div>
+        <svg id="coil" viewBox="-4 -3 208 102" aria-hidden="true"></svg>
+      </div>
+      <div class="chartHead row"><span>复读指数走势</span><span id="chartMeta"></span></div>
+      <div class="chart">
+        <svg id="plot" viewBox="0 0 460 126" preserveAspectRatio="none" role="img" aria-label="从首字到当前字的最高复读指数">
+          <defs><linearGradient id="fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="currentColor" stop-opacity=".35"/><stop offset="1" stop-color="currentColor" stop-opacity=".01"/></linearGradient></defs>
+          <path d="M0 6H460M0 34.5H460M0 63H460M0 91.5H460M0 120H460" stroke="#ffffff20"/>
+          <path id="area" fill="url(#fill)"/><path id="line" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round"/>
+          <path id="guide" stroke="#ffffff88" stroke-dasharray="5 5"/>
+          <g id="marker"><path stroke="currentColor" stroke-dasharray="3 3"/><circle r="4.8" fill="currentColor" stroke="#222" stroke-width="2"/></g>
+        </svg>
+        <span class="axis top">100</span><span class="axis middle">50</span><span class="axis bottom">0</span>
+      </div>
+      <div class="row scale"><span>0</span><span id="total"></span></div>
+      <div class="stats">
+        <div>命中规则<b id="rule"></b></div>
+        <div>重复次数<b id="times"></b></div>
+        <div>首次截断<b id="position"></b></div>
+      </div>
+    </section>
+  </div>
+  <section class="card preview">
+    <div class="row"><h2><svg class="icon"><use href="#cut"/></svg>截断预览</h2>
+    <button class="plain" id="copyText"><svg class="icon"><use href="#copy"/></svg><span>复制保留文本</span></button></div>
+    <div id="preview"></div>
+    <div class="legend"><span>命中片段</span><span>已截断</span><b id="saved"></b></div>
+  </section>
+  <footer>所有分析均在浏览器内完成，文本不会上传。<span>Loopguard &nbsp; / &nbsp; MIT</span></footer>
+</main>
+<dialog id="guideBox">
+  <div class="row"><h2>接入 Loopguard</h2><button id="close" aria-label="关闭">×</button></div>
+  <p>在项目根目录运行，需 Python 3.10 或更高版本。</p><pre>python -m pip install .</pre>
+  <h3>用当前阈值检查输出</h3><pre id="snippet"></pre>
+  <h3>启动本地 Ollama 代理</h3><pre id="command"></pre>
+  <p>将客户端地址设为 <code>http://127.0.0.1:8088</code>，开启流式输出。OpenAI 兼容客户端在地址末尾加 <code>/v1</code>。</p>
+  <p>复读指数取截至当前的最高分。达到阈值即截断后续内容。检测基于文本重复模式，无法判断答案是否正确。</p>
+</dialog>
+</body>
+</html>
